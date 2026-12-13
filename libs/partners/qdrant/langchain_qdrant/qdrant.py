@@ -868,6 +868,8 @@ class QdrantVectorStore(VectorStore):
             True if deletion is successful, `False` otherwise.
 
         """
+        if not ids:
+            return False
         result = self.client.delete(
             collection_name=self.collection_name,
             points_selector=ids,
